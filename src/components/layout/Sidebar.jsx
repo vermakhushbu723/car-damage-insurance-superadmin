@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Tooltip, Dropdown, Avatar } from 'antd';
 import { DownOutlined, LogoutOutlined, PlusOutlined } from '@ant-design/icons';
 import ibimaLogo from '../../assets/images/ibimaLogo.png';
+import ibimaIcon from '../../assets/images/ibimaIcon.png';
 import { SIDEBAR_GROUPS, isNavItemActive } from '../../constants/navigation';
 import { COLORS } from '../../constants/theme';
 import { ROUTES } from '../../constants/routes';
@@ -67,7 +68,7 @@ const Sidebar = ({ collapsed = false, onNavigateItem }) => {
             {/* Brand + Add More */}
             <div className={`flex items-center shrink-0 ${collapsed ? 'flex-col gap-2 py-3' : 'justify-between px-3 pt-2 pb-1'}`}>
                 <button type="button" onClick={() => go(ROUTES.HOME)} aria-label="Dashboard" className="bg-white/95 rounded-md p-0.5">
-                    <img src={ibimaLogo} alt="IBima Assist" style={{ height: collapsed ? 30 : 40, display: 'block' }} />
+                    <img src={collapsed ? ibimaIcon : ibimaLogo} alt="IBima Assist" style={{ height: collapsed ? 30 : 40, display: 'block' }} />
                 </button>
                 <Tooltip title={collapsed ? 'Add More' : ''} placement="right">
                     <button
